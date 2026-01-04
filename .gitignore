@@ -1,0 +1,13 @@
+# Ignore node dependencies
+node_modules/
+
+# Ignore build folders
+dist/
+build/
+
+# Ignore environment files
+.env
+
+# Ignore system files
+.vscode/
+.DS_Store

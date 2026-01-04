@@ -1,0 +1,1050 @@
+/* ------------------------------
+   StudyFlow / Dashboard Theme
+   (Appearance only – same classes)
+---------------------------------*/
+
+/* Font */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+
+/* ==== Tokens ==== */
+:root{
+  --bg: #f7f7fb;
+  --surface: #ffffff;
+  --surface-2: #fbfbfe;
+  --border: #e9ecf2;
+  --muted: #6b7280;
+  --text: #111827;
+  --accent: #4f46e5;          /* links / accents */
+  --primary: #0f172a;         /* dark flat primary button */
+  --primary-500: #1f2937;
+
+  --radius: 12px;
+  --radius-lg: 16px;
+  --shadow: 0 2px 8px rgba(17, 24, 39, .06);
+}
+
+/* ==== Base ==== */
+*{ box-sizing: border-box; margin:0; padding:0; }
+html, body, #root{ height:100%; }
+body{
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+/* ==== Layout ==== */
+.full-page-container{ display:flex; min-height:100vh; width:100%; }
+
+/* Sidebar */
+.sidebar{
+  width:260px;
+  background: var(--surface-2);
+  border-right:1px solid var(--border);
+  padding:22px 18px;
+  display:flex; flex-direction:column; gap:16px;
+}
+.sidebar .logo{ font-weight:800; font-size:20px; color:var(--text); }
+
+/* User block */
+.user-info{
+  display:flex; flex-direction:column; gap:8px;
+  padding:8px 2px 16px; border-bottom:1px solid var(--border);
+}
+.user-name{ font-size:14px; }
+.logout-btn{
+  background:#ef4444; color:#fff; border:none; border-radius:8px;
+  padding:6px 10px; cursor:pointer; font-size:13px;
+}
+.logout-btn:hover{ background:#dc2626; }
+
+/* Sidebar nav */
+.sidebar-nav ul{ list-style:none; display:grid; gap:6px; }
+.sidebar-nav a{
+  display:flex; align-items:center; gap:12px;
+  padding:10px 12px; border-radius:10px;
+  color:#374151; text-decoration:none; font-weight:600;
+}
+.sidebar-nav a:hover{ background:#f1f5f9; color:#2563eb; }
+.sidebar-nav a svg{ font-size:18px; opacity:.9; }
+
+/* Main */
+.main-content {
+  margin-left: 200spx;
+  padding: 30px;
+  min-height: 100vh;
+  background: #f8f9fb;
+  box-sizing: border-box;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.page-container {
+  display: flex;
+  min-height: 100vh;
+  background-color: #f8f9fc;
+}
+
+/* Top bar */
+.top-navbar{
+  position: sticky; top:0; z-index:10;
+  background: var(--surface);
+  border-bottom:1px solid var(--border);
+  padding:18px 28px;
+}
+.enhanced-topbar{} /* reserved (kept for compatibility) */
+
+.page-header{ display:flex; align-items:center; justify-content:space-between; gap:18px; }
+.page-title{ display:flex; align-items:center; gap:12px; }
+.page-title h1{ font-size:32px; line-height:1.2; font-weight:800; margin:0; }
+.page-subtitle{ margin:0; color:var(--muted); font-size: 16px;}
+
+.page-icon{
+  width:44px; height:44px; display:grid; place-items:center;
+  border-radius:12px; background:#eef2ff; color:#4f46e5; /* soft tile */
+}
+
+/* Content wrapper */
+.dashboard-page{ padding:22px 28px; display:grid; gap:22px; }
+
+/* ==== Cards / Panels ==== */
+.card, .panel, .form-card{
+  background: var(--surface);
+  border:1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+
+/* Stats (4 across) */
+.stats-grid{
+  display:grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap:18px;
+}
+.stat-card{ padding:16px; display:grid; gap:10px; }
+.stat-top{ display:flex; align-items:center; gap:10px; }
+.stat-icon{
+  width:36px; height:36px; display:grid; place-items:center;
+  border-radius:10px; background:#eef2ff; color:#4f46e5;
+}
+.stat-label{ color:var(--muted); font-weight:700; }
+.stat-value{ font-size:28px; font-weight:800; }
+.stat-foot a{ color:var(--accent); text-decoration:none; font-weight:700; }
+.stat-foot a:hover{ text-decoration:underline; }
+
+/* Quick actions row */
+.quick-actions{
+  padding:16px; display:flex; align-items:center; justify-content:space-between;
+}
+.qa-left .muted{ color:var(--muted); margin-top:4px; }
+
+/* Two-column section */
+.two-col{ display:grid; grid-template-columns:1.5fr 1fr; gap:18px; }
+.panel{ padding:16px; }
+.panel-head{ display:flex; align-items:baseline; justify-content:space-between; margin-bottom:12px; }
+.link-small{ color:var(--accent); font-weight:700; text-decoration:none; }
+.link-small:hover{ text-decoration:underline; }
+
+/* List rows (pills) */
+.item-list{ list-style:none; display:grid; gap:10px; margin:0; padding:0; }
+.item-row{
+  display:grid; grid-template-columns:auto 1fr auto; gap:12px; align-items:center;
+  padding:12px; background:#f6f7fb; border:1px solid #f0f2f6; border-radius:14px;
+}
+.item-row:hover{ background:#f3f4f7; }
+.item-main{ display:grid; gap:4px; }
+.item-title{ font-weight:800; }
+.item-sub{ color:var(--muted); font-size:.92rem; }
+.item-meta .chip{ font-weight:700; }
+.color-dot{ width:10px; height:10px; border-radius:999px; }
+
+/* ==== Buttons (flat, no gradient) ==== */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center;
+  gap:8px; font-weight:700; border-radius:12px; cursor:pointer;
+  border:1px solid transparent; padding:10px 14px; line-height:1;
+  transition: background .15s, border-color .15s;
+}
+.btn-lg{ padding:12px 16px; font-size:15px; border-radius:14px; }
+.btn-icon{ width:40px; height:40px; padding:0; }
+
+.btn-primary{ background:var(--primary); color:#fff; box-shadow:none; }
+.btn-primary:hover{ background:var(--primary-500); }
+
+.btn-secondary{ background:#fff; color:var(--text); border-color:var(--border); }
+.btn-secondary:hover{ background:#f8fafc; }
+
+.btn-danger{ background:#ef4444; color:#fff; border-color:#ef4444; }
+.btn-danger:hover{ background:#dc2626; }
+
+/* ==== Chips ==== */
+.chip{
+  font-size:.84rem; font-weight:700;
+  padding:6px 10px; border-radius:999px;
+  background:#eef2f7; color:#374151; border:1px solid #e5e7eb;
+}
+.chip-info{ background:#eef2ff; color:#4338ca; border-color:#e0e7ff; }
+.chip-date{ background:#ecfeff; color:#0369a1; border-color:#cffafe; }
+
+/* ==== Forms / Inputs ==== */
+.form-card{ padding:16px; }
+.form-grid-task{ display:grid; grid-template-columns:1fr auto; gap:14px; }
+.form-grid-assign{
+  display:grid; gap:14px; grid-template-columns:1fr;
+}
+@media (min-width: 900px){
+  .form-grid-assign{ grid-template-columns: 1.2fr 1fr 220px auto; align-items:end; }
+}
+
+.input-group{ display:grid; gap:6px; }
+.input-group label{ font-weight:700; color:#374151; display:flex; align-items:center; gap:8px; }
+
+.input-lg{
+  width:100%; padding:14px 16px;
+  border-radius:12px; border:1px solid var(--border); background:#fff;
+  font-size:16px; transition: border-color .2s, box-shadow .2s;
+}
+.input-lg:focus{
+  outline:none; border-color:#cdd5e2; box-shadow:0 0 0 3px rgba(79,70,229,.10);
+}
+
+/* ==== Generic cards (Assignments/Tasks lists) ==== */
+.card-list{ display:grid; gap:16px; }
+.card-list.stack{ grid-template-columns:1fr; }
+
+.card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius-lg);
+  padding:18px; box-shadow:var(--shadow);
+  display:flex; align-items:flex-start; justify-content:space-between; gap:14px;
+}
+.pretty-card{ position:relative; overflow:hidden; isolation:isolate; }
+.task-card.is-complete .task-name{ text-decoration:line-through; color:#9ca3af; }
+.checkbox-row{ display:flex; align-items:center; gap:12px; }
+.checkbox-row input[type="checkbox"]{ width:18px; height:18px; accent-color:#22c55e; }
+
+/* ==== Legacy blocks kept for compatibility (you use these in Landing) ==== */
+.study-progress{ display:grid; grid-template-columns:repeat(4,1fr); gap:18px; }
+.dashboard-card{
+  background:var(--surface); border:1px solid var(--border);
+  border-radius:var(--radius-lg); padding:16px; box-shadow:var(--shadow);
+  display:flex; flex-direction:column; gap:10px;
+}
+.dashboard-card .card-header{ display:flex; justify-content:space-between; align-items:center; }
+.dashboard-card .card-title{ color:var(--muted); font-weight:700; }
+.dashboard-card .card-content .value{ font-size:28px; font-weight:800; }
+.dashboard-card .card-content .description{ color:var(--muted); font-size:.9rem; }
+
+/* ==== Misc ==== */
+.empty-state{ color:var(--muted); padding:16px; text-align:center; }
+
+.skeleton-list{
+  height:120px; border-radius:10px;
+  background: linear-gradient(90deg, #f3f4f6 25%, #e5e7eb 37%, #f3f4f6 63%);
+  background-size:400% 100%; animation: shimmer 1.2s infinite;
+}
+@keyframes shimmer{ 0%{background-position:100% 0;} 100%{background-position:-100% 0;} }
+
+/* ===== Landing polish (drop-in overrides) ===== */
+
+/* Welcome header like in the screenshot */
+.welcome-header h1 {
+  font-size: 32px;
+  font-weight: 800;
+  margin: 0 0 6px;
+}
+.welcome-header p { color: #6b7280; }
+
+/* Fix top bar: left-aligned large header, no right-push */
+.top-navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;   /* instead of flex-end */
+  background: #fff;
+  padding: 18px 28px;
+  border-bottom: 1px solid #e9ecf2;
+}
+
+/* Stat cards: softer, rounder */
+.study-progress { gap: 18px; }
+.dashboard-card {
+  border: 1px solid #e9ecf2;
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(17,24,39,.06);
+}
+.dashboard-card .card-title { color: #6b7280; font-weight: 700; }
+.dashboard-card .card-content .value { font-size: 28px; font-weight: 800; }
+
+/* Two-panel section look */
+.dashboard-widgets { gap: 18px; }
+.upcoming-tasks-container,
+.upcoming-assignments-container {
+  background: #fff;
+  border: 1px solid #e9ecf2;
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 0 2px 8px rgba(17,24,39,.06);
+}
+.upcoming-tasks-container h3,
+.upcoming-assignments-container h3 {
+  font-size: 1.1rem;
+  font-weight: 800;
+  margin: 0 0 8px;
+}
+.upcoming-tasks-container p,
+.upcoming-assignments-container p {
+  margin: 0 0 14px;
+  color: #6b7280;
+}
+
+/* To-Do list --- pill rows */
+.tasks-list { display: grid; gap: 10px; }
+.tasks-list .task-item {
+  background: #f6f7fb;
+  border: 1px solid #f0f2f6;
+  border-radius: 14px;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.task-done-icon { opacity: 0.6; }
+
+/* Make “Go to To-Do List” look like a button */
+.task-actions { margin-top: 8px; }
+.task-actions button {
+  background: #0f172a;
+  color: #fff;
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-weight: 700;
+  border: 1px solid transparent;
+}
+.task-actions button:hover { background: #1f2937; }
+
+/* Upcoming Assignments --- pill rows + due chips */
+.assignments-list { display: grid; gap: 10px; }
+.assignment-item {
+  background: #f6f7fb;
+  border: 1px solid #f0f2f6;
+  border-radius: 14px;
+  padding: 12px;
+}
+.assignment-details .name { font-weight: 800; }
+.assignment-due-date {
+  background: #ecfeff;
+  color: #0369a1;
+  border: 1px solid #cffafe;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-weight: 700;
+}
+.delete-btn {
+  background: #fee2e2;
+  color: #ef4444;
+  border: 1px solid #fecaca;
+  border-radius: 10px;
+  padding: 6px 10px;
+}
+.delete-btn:hover { background: #fecaca; }
+
+/* Small niceties */
+.item-title, .assignment-details h4 { font-weight: 800; }
+
+/* Space between To-Do and Upcoming on the Landing page */
+.dashboard-widgets,
+.two-col {
+  gap: 28px !important;          /* side-by-side spacing */
+}
+
+/* Extra vertical space when they stack (e.g., narrow screens) */
+.upcoming-tasks-container {
+  margin-bottom: 24px;
+}
+@media (min-width: 900px) {
+  .upcoming-tasks-container { margin-bottom: 0; }
+}
+
+/* Add more space between the To-Do and Upcoming cards on Landing */
+.upcoming-tasks-container {
+  margin-bottom: 36px !important;
+}
+
+/* (If they’re inside a grid wrapper) ensure row gap is big too */
+.dashboard-widgets,
+.two-col {
+  row-gap: 36px !important;
+}
+
+/* ==== Dark Sidebar (Navbar) ==== */
+.sidebar{
+  background: #0b0f19;            /* near-black */
+  border-right: 1px solid rgba(255,255,255,.08);
+}
+
+.sidebar .logo{ color:#fff; }
+
+.user-info{ 
+  color:#e5e7eb; 
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+.user-name{ color:#e5e7eb; }
+
+/* Links + icons */
+.sidebar-nav a{
+  color:#ffffff !important;
+  background: transparent;
+}
+.sidebar-nav a svg{ color:#ffffff; }
+
+/* Hover / active states */
+.sidebar-nav a:hover{
+  background: rgba(255,255,255,.08);
+  color:#ffffff;
+}
+.sidebar-nav a.active{
+  background: rgba(255,255,255,.12);
+  color:#ffffff;
+}
+
+/* Logout button stays readable on dark bg */
+.logout-btn{
+  background:#ef4444; color:#fff; border:none;
+}
+.logout-btn:hover{ background:#dc2626; }
+
+/* Make the logout button live at the bottom */
+.sidebar { display: flex; flex-direction: column; }
+.sidebar-nav { flex: 1; }                 /* takes remaining height */
+.logout-btn { margin-top: auto; }         /* pushes to very bottom */
+
+
+/* === Pomodoro Timer Styles === */
+.pomodoro-container {
+  max-width: 500px;
+  margin: 0 auto;
+  background-color: #1e1e2f;
+  color: white;
+  border-radius: 16px;
+  padding: 40px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+  text-align: center;
+}
+
+.pomodoro-title {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.timer-display {
+  font-size: 64px;
+  font-weight: bold;
+  margin: 25px 0;
+}
+
+.timer-controls {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.timer-controls button {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  border: none;
+  border-radius: 10px;
+  color: white;
+  font-weight: 600;
+  padding: 10px 18px;
+  cursor: pointer;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.timer-controls button:hover {
+  transform: scale(1.05);
+  opacity: 0.9;
+}
+
+/* === Session History Styles === */
+.session-history {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 30px;
+  background: #f9f9ff;
+  border-radius: 16px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.session-history h2 {
+  color: #333;
+  font-weight: 700;
+  font-size: 24px;
+  margin-bottom: 20px;
+}
+
+.session-list {
+  list-style: none;
+  padding: 0;
+}
+
+.session-item {
+  background: white;
+  border-left: 6px solid #667eea;
+  padding: 15px 20px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.session-item span {
+  color: #444;
+  font-size: 16px;
+}
+
+/* === Feedback Form Styles === */
+.feedback-form {
+  max-width: 600px;
+  margin: 40px auto;
+  background: white;
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.feedback-form h2 {
+  color: #333;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+.feedback-form textarea {
+  width: 100%;
+  border: 2px solid #e1e8ed;
+  border-radius: 12px;
+  padding: 15px;
+  font-size: 16px;
+  resize: vertical;
+  margin-bottom: 15px;
+}
+
+.feedback-form button {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.feedback-form button:hover {
+  transform: scale(1.05);
+}
+
+
+/* Session History Styling */
+.session-history, .session-group {
+  background: #fff;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+  padding: 20px;
+  margin-bottom: 25px;
+}
+
+.session-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.session-table th {
+  text-align: left;
+  padding: 10px;
+  background: #f7f8fc;
+  color: #555;
+}
+
+.session-table td {
+  padding: 10px;
+  border-top: 1px solid #eee;
+}
+
+.work-row {
+  background-color: #f0f5ff;
+}
+
+.break-row {
+  background-color: #fef9ef;
+}
+
+.session-table tr:hover {
+  background: #f9f9ff;
+  transition: 0.2s;
+}
+
+/* Pomodoro & Feedback Styling */
+.pomodoro-card,
+.feedback-card {
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+  padding: 40px;
+  max-width: 600px;
+  margin: 40px auto;
+  text-align: center;
+}
+
+.page-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 15px;
+}
+
+.timer-display {
+  margin: 30px 0;
+}
+
+.timer {
+  font-size: 64px;
+  font-weight: 700;
+  color: #4a4aef;
+  letter-spacing: 3px;
+}
+
+.timer-controls {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.primary-btn {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: all 0.3s ease;
+}
+
+.secondary-btn {
+  background: transparent;
+  border: 2px solid #764ba2;
+  color: #764ba2;
+  padding: 10px 22px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: all 0.3s ease;
+}
+
+.primary-btn:hover,
+.secondary-btn:hover {
+  opacity: 0.9;
+}
+
+.feedback-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.feedback-form input,
+.feedback-form textarea {
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 15px;
+}
+
+.success-message {
+  background: #e6ffe6;
+  color: #2e7d32;
+  padding: 15px;
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+
+/* Pomodoro Styling (fits existing layout) */
+.pomodoro-card {
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+  padding: 40px;
+  max-width: 700px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.timer-display {
+  font-size: 64px;
+  font-weight: 700;
+  color: #4a4aef;
+  letter-spacing: 2px;
+  margin: 20px 0;
+}
+
+.session-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.session-form label {
+  font-weight: 600;
+  color: #333;
+  text-align: left;
+}
+
+.session-form input,
+.session-form textarea {
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 15px;
+}
+
+.timer-controls {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.streak {
+  font-weight: 600;
+  color: #555;
+}
+
+.session-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+.session-table th,
+.session-table td {
+  border-bottom: 1px solid #ddd;
+  padding: 10px;
+  text-align: center;
+}
+
+.session-table th {
+  background: #f9f9ff;
+  color: #333;
+  font-weight: 600;
+}
+
+/* Feedback Page Styling */
+.feedback-card {
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+  padding: 40px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.feedback-form {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.form-section {
+  border-bottom: 1px solid #eee;
+  padding-bottom: 25px;
+}
+
+.form-section h3 {
+  color: #4a4aef;
+  margin-bottom: 15px;
+}
+
+.form-row {
+  display: flex;
+  gap: 15px;
+}
+
+.feedback-form input,
+.feedback-form select,
+.feedback-form textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+.checkbox-group,
+.radio-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 10px;
+}
+
+.primary-btn {
+  background: #4a4aef;
+  color: #fff;
+  padding: 12px 20px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.primary-btn:hover {
+  background: #5f5ff5;
+}
+
+.secondary-btn {
+  background: #ccc;
+  color: #333;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.feedback-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+.feedback-table th,
+.feedback-table td {
+  border: 1px solid #eee;
+  padding: 10px;
+  text-align: center;
+}
+
+.feedback-table th {
+  background: #f9f9ff;
+}
+
+.feedback-table tr.editing {
+  background: #f0f8ff;
+}
+
+.feedback-container {
+  max-width: 1000px;
+  margin: 30px auto;
+  background: #fff;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+.form-section {
+  border-top: 2px solid #4CAF50;
+  margin-top: 20px;
+  padding-top: 15px;
+}
+.emotion-group {
+  font-size: 26px;
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+.emotion-option.selected {
+  transform: scale(1.2);
+}
+.submit-btn, .cancel-btn, .edit-btn, .delete-btn {
+  background: #4CAF50;
+  color: #fff;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.delete-btn { background: #f44336; }
+.edit-btn { background: #2196f3; }
+
+/* ==========================================
+   Study Buddy / Study Group Finder Styling
+   ========================================== */
+
+.finder-page { /* optional wrapper if you add it later */ }
+.finder-header { display:flex; align-items:center; justify-content:space-between; }
+
+.form-card.finder-form { padding: 18px; }
+.form-card .form-row { display:flex; gap:12px; flex-wrap:wrap; }
+
+.options-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.options-group label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #f6f7fb;
+  border: 1px solid #eef0f6;
+  color: #374151;
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-weight: 600;
+}
+.options-group input {
+  accent-color: #4f46e5;
+}
+
+.finder-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.card-list.finder-results { display: grid; gap: 14px; }
+.card.finder-result {
+  align-items: center;
+  border-radius: 14px;
+  border: 1px solid #e9ecf2;
+  box-shadow: 0 2px 8px rgba(17,24,39,.06);
+  background: #fff;
+}
+.card.finder-result .item-main { gap: 6px; }
+.card.finder-result .item-title { font-weight: 800; }
+.card.finder-result .item-sub { color: #6b7280; }
+
+.badge {
+  display:inline-flex; align-items:center; gap:6px;
+  padding: 6px 10px;
+  background: #eef2ff;
+  border: 1px solid #e0e7ff;
+  color: #4338ca;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: .85rem;
+}
+
+.sidebar-nav a.active{
+  background: rgba(255,255,255,.12);
+  color:#ffffff;
+}
+
+
+/* --- Report Form Styling --- */
+.report-container {
+  max-width: 600px;
+  margin: 40px auto;
+  background: #fff;
+  padding: 25px 30px;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  font-family: "Segoe UI", sans-serif;
+}
+
+.report-container h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #2c3e50;
+}
+
+.report-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.form-section {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-section label {
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.form-section input[type="text"],
+.form-section input[type="file"],
+.form-section select,
+.form-section textarea {
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+
+.form-section textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.radio-group,
+.checkbox-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 15px;
+}
+
+.checkbox-inline {
+  display: flex;
+  align-items: center;
+}
+
+button[type="submit"] {
+  padding: 10px 15px;
+  background-color: #3498db;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+button[type="submit"]:disabled {
+  background-color: #95a5a6;
+}
+
+button[type="submit"]:hover:not(:disabled) {
+  background-color: #2980b9;
+}
+
+.form-message {
+  text-align: center;
+  margin-top: 10px;
+  font-weight: 500;
+}
+
+/* === Layout Fix for Sidebar Pages === */
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+  background-color: #f6f8fa;
+}
+
+.main-content {
+  flex: 1;
+  padding: 40px 60px;  /* balanced spacing around content */
+  overflow-y: auto;
+  display: flex;
+  justify-content: center; /* center horizontally */
+  align-items: flex-start;  /* align to top */
+}
+
+.report-container {
+  width: 100%;
+  max-width: 650px;
+  margin-top: 30px;  /* slight gap from top */
+  background: #fff;
+  padding: 30px 35px;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
